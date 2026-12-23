@@ -33,7 +33,7 @@ const projects = [
     id: "zarsaham",
     number: "01",
     name: "Zarsaham",
-    kind: "FINTECH · PROFESSIONAL",
+    kind: "FRONTEND · FINTECH · PROFESSIONAL",
     description:
       "A gold trading experience with live market data, wallet flows, authentication, and a responsive dashboard.",
     stack: ["Next.js", "TypeScript", "Redux Toolkit", "Tailwind"],
@@ -124,7 +124,7 @@ const projects = [
     id: "code-racer",
     number: "08",
     name: "Code Racer",
-    kind: "FULL-STACK · OPEN SOURCE",
+    kind: "FRONTEND · BACKEND · FULL-STACK · OPEN SOURCE",
     description: "A real-time multiplayer coding experience built as a monorepo, with a dedicated WebSocket service and shared application packages.",
     stack: ["TypeScript", "React", "WebSocket", "Node.js"],
     href: "",
