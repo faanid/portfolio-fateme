@@ -265,8 +265,8 @@ function JourneySection({ isGerman }: { isGerman: boolean }) {
     <section ref={sectionRef} id="journey" className="journey-section">
       <div className="journey-sticky">
         <div className="journey-topline">
-          <SectionEyebrow>THE SOLAR SYSTEM LOG</SectionEyebrow>
-          <motion.span className="chapter-counter">SECTOR <strong>{chapter}</strong> / 04</motion.span>
+          <SectionEyebrow>{isGerman ? "DAS SOLARSYSTEM-TAGEBUCH" : "THE SOLAR SYSTEM LOG"}</SectionEyebrow>
+          <motion.span className="chapter-counter">{isGerman ? "SEKTOR" : "SECTOR"} <strong>{chapter}</strong> / 04</motion.span>
         </div>
         <div className="journey-copy">
           <p className="micro-label">{isGerman ? "EINE PERSÖNLICHE REISE DURCH DAS UNIVERSUM" : "A PERSONAL MISSION THROUGH THE UNIVERSE"}</p>
@@ -275,22 +275,22 @@ function JourneySection({ isGerman }: { isGerman: boolean }) {
         </div>
         <div className="solar-system" aria-label="A scroll-driven journey through four planets">
           <div className="space-dust dust-a" /><div className="space-dust dust-b" /><div className="space-dust dust-c" />
-          <span className="system-coordinate">MILKY WAY / SECTOR 2026</span>
+          <span className="system-coordinate">{isGerman ? "MILCHSTRASSE / SEKTOR 2026" : "MILKY WAY / SECTOR 2026"}</span>
           <div className="planet-orbit orbit-mercury"><span className="planet planet-mercury" /></div>
           <div className="planet-orbit orbit-jupiter"><span className="planet planet-jupiter"><i /></span></div>
           <div className="planet-orbit orbit-neptune"><span className="planet planet-neptune" /></div>
           <div className="planet-orbit orbit-saturn"><span className="planet planet-saturn"><i /></span></div>
           <div className="sun-core"><span>CORE</span><b>FK</b></div>
-          <div className="planet-caption caption-one"><small>01 / MERCURY</small><strong>Engineering roots</strong><span>Systems thinking</span></div>
-          <div className="planet-caption caption-two"><small>02 / JUPITER</small><strong>Frontend craft</strong><span>React · TypeScript · UI</span></div>
-          <div className="planet-caption caption-three"><small>03 / NEPTUNE</small><strong>Product orbit</strong><span>Fintech · dashboards</span></div>
-          <div className="planet-caption caption-four"><small>04 / SATURN</small><strong>Next destination</strong><span>Build what matters</span></div>
+          <div className="planet-caption caption-one"><small>01 / MERCURY</small><strong>{isGerman ? "Technische Wurzeln" : "Engineering roots"}</strong><span>{isGerman ? "Systemdenken" : "Systems thinking"}</span></div>
+          <div className="planet-caption caption-two"><small>02 / JUPITER</small><strong>{isGerman ? "Frontend-Handwerk" : "Frontend craft"}</strong><span>React · TypeScript · UI</span></div>
+          <div className="planet-caption caption-three"><small>03 / NEPTUNE</small><strong>{isGerman ? "Produkt-Orbit" : "Product orbit"}</strong><span>Fintech · Dashboards</span></div>
+          <div className="planet-caption caption-four"><small>04 / SATURN</small><strong>{isGerman ? "Nächstes Ziel" : "Next destination"}</strong><span>{isGerman ? "Sinnvolles entwickeln" : "Build what matters"}</span></div>
           <motion.div className="pilot-position" style={{ x: pilotX, y: pilotY }}>
             <SpacePilot />
           </motion.div>
-          <div className="solar-hud"><span><i /> SCROLL TO NAVIGATE</span><span>GRAVITY: CURIOSITY</span></div>
+          <div className="solar-hud"><span><i /> {isGerman ? "SCROLLEN ZUM NAVIGIEREN" : "SCROLL TO NAVIGATE"}</span><span>{isGerman ? "ANTRIEB: NEUGIER" : "GRAVITY: CURIOSITY"}</span></div>
         </div>
-        <div className="journey-footnote"><span>PERSONAL LOG · 4 PLANETARY STOPS</span><span>KEEP EXPLORING <ArrowDown size={13} /></span></div>
+        <div className="journey-footnote"><span>{isGerman ? "PERSÖNLICHES LOG · 4 PLANETEN" : "PERSONAL LOG · 4 PLANETARY STOPS"}</span><span>{isGerman ? "WEITER ENTDECKEN" : "KEEP EXPLORING"} <ArrowDown size={13} /></span></div>
       </div>
     </section>
   );
@@ -305,6 +305,18 @@ export function PortfolioExperience() {
   const isGerman = language === "DE";
   const visibleProjects = projects.filter((project) => project.kind.includes(filter));
   const selectedProject = visibleProjects[Math.min(activeProject, visibleProjects.length - 1)] ?? projects[0];
+  const projectDescriptionDE: Record<string, string> = {
+    zarsaham: "Eine Goldhandelsplattform mit Live-Marktdaten, Wallet-Funktionen, Authentifizierung und responsivem Dashboard.",
+    "hacker-news": "Ein schneller Hacker-News-Reader mit Kategorien, verschachtelten Diskussionen, gespeicherten Favoriten und robusten API-Zuständen.",
+    nectar: "Eine Tour-Buchungs-API mit JWT-Authentifizierung, rollenbasiertem Zugriff, geografischer Suche und Bewertungen.",
+    cyberia: "Ein responsives Portfolio für ein Architekturstudio mit Projektgalerien, Detailseiten und validierten Kontaktformularen.",
+    "battery-soh": "Schätzung des Batteriezustands mit neuronalen Netzen sowie des Ladezustands mithilfe eines Kalman-Filters.",
+    leetcode: "Eine wachsende Sammlung von Lösungen zu Datenstrukturen und Algorithmen mit Erklärungen und Komplexitätsanalysen.",
+    codestar: "Lösungen aus einem Programmierwettbewerb mit Fokus auf Algorithmen und Problemlösung.",
+    "code-racer": "Eine Echtzeit-Multiplayer-Coding-Anwendung in einem Monorepo mit eigenständigem WebSocket-Service.",
+    "cybersecurity-labs": "Ein Lernrepository zu Anwendungssicherheit, Authentifizierung, Kryptografie, Betriebssystemen, Netzwerken und praktischen Übungen.",
+    "obstacle-robot": "Ein autonomer Arduino-Roboter, der Hindernisse erkennt und seine Fahrtrichtung selbstständig anpasst.",
+  };
 
   const moveProject = (direction: number) => {
     setActiveProject((current) => (current + direction + visibleProjects.length) % visibleProjects.length);
@@ -434,8 +446,8 @@ export function PortfolioExperience() {
           </div>
         </div>
         <div className="about-stats">
-          <div><strong>01</strong><span>Engineering<br />mindset</span></div>
-          <div><strong>UI</strong><span>Human-first<br />interfaces</span></div>
+          <div><strong>TOP 8</strong><span>Technology Olympiad<br />Front-End Finalist</span></div>
+          <div><strong>7th</strong><span>GoldenCode<br />among 1,000</span></div>
           <div><strong>∞</strong><span>Always<br />learning</span></div>
           <div className="stat-note"><Sparkles size={19} /><span>Good software should<br />feel effortless.</span></div>
         </div>
@@ -487,7 +499,7 @@ export function PortfolioExperience() {
           <motion.div key={selectedProject.id + "-info"} className="project-info" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35 }}>
             <div className="project-meta"><span>{selectedProject.kind}</span><span>{selectedProject.number} / 0{projects.length}</span></div>
             <h3>{selectedProject.name}</h3>
-            <p>{selectedProject.description}</p>
+            <p>{isGerman ? projectDescriptionDE[selectedProject.id] : selectedProject.description}</p>
             <div className="project-stack">{selectedProject.stack.map((item) => <span key={item}>{item}</span>)}</div>
             <div className="project-links">
               {selectedProject.href && <a href={selectedProject.href} target="_blank" rel="noreferrer">VISIT PROJECT <ArrowUpRight size={15} /></a>}
@@ -558,8 +570,8 @@ export function PortfolioExperience() {
               <motion.article key={item.company} className="experience-item" initial={{ opacity: 0, x: 18 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: index * 0.12 }}>
                 <span className="experience-period">{item.period}</span>
                 <div className="experience-main">
-                  <div className="experience-title"><h3>{item.company}</h3><span>{item.role}</span></div>
-                  <p>{item.detail}</p>
+                  <div className="experience-title"><h3>{item.company}</h3><span>{isGerman ? "Frontend-Entwicklerin" : item.role}</span></div>
+                  <p>{isGerman ? (index === 0 ? "Entwicklung von Fintech-Produkten mit Marktdaten, Wallet-, Zahlungs- und Kontofunktionen mit Next.js und TypeScript." : "Entwicklung wiederverwendbarer UI-Komponenten und responsiver Dashboards für eine Smart-CCTV-Plattform, einschließlich WebSocket-Integration und Storybook-Dokumentation.") : item.detail}</p>
                   <div className="experience-tags">{item.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
                 </div>
               </motion.article>
