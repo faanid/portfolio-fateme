@@ -522,13 +522,24 @@ export function PortfolioExperience() {
         </div>
         <div className="skill-grid skill-constellation">
           {skillGroups.map((group, index) => (
-            <motion.article key={group.title} className={"skill-card skill-" + group.color} initial={{ opacity: 0, y: 70, rotateX: 18, scale: 0.92 }} whileInView={{ opacity: 1, y: 0, rotateX: 0, scale: 1 }} viewport={{ once: true, amount: 0.28 }} transition={{ duration: 0.85, delay: index * 0.16, ease: [0.2, 0.75, 0.2, 1] }}>
-              <span className="skill-label">{group.label}</span>
-              <div className="skill-planet-wrap"><div className="skill-planet"><span>{index === 0 ? "01" : index === 1 ? "02" : "03"}</span></div><i className="skill-orbit" /><i className="skill-moon" /></div>
-              <span className="skill-planet-name">{index === 0 ? "MERCURY" : index === 1 ? "JUPITER" : "NEPTUNE"}</span>
-              <h3>{group.title}</h3>
-              <div className="skill-tags">{group.items.map((item, itemIndex) => <motion.span key={item} initial={{ opacity: 0, y: 14, filter: "blur(5px)" }} whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }} viewport={{ once: true }} transition={{ duration: 0.35, delay: index * 0.16 + itemIndex * 0.055 }}>{item}</motion.span>)}</div>
-              <span className="skill-card-index">ORBIT 0{index + 1}</span>
+            <motion.article key={group.title} className={"skill-card skill-" + group.color + (flippedSkill === index ? " is-flipped" : "")} role="button" tabIndex={0} aria-label={"Flip " + group.title + " planet card"} onClick={() => setFlippedSkill((current) => current === index ? null : index)} onKeyDown={(event) => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); setFlippedSkill((current) => current === index ? null : index); } }} initial={{ opacity: 0, y: 70, rotateX: 18, scale: 0.92 }} whileInView={{ opacity: 1, y: 0, rotateX: 0, scale: 1 }} viewport={{ once: true, amount: 0.28 }} transition={{ duration: 0.85, delay: index * 0.16, ease: [0.2, 0.75, 0.2, 1] }}>
+              <div className="skill-card-inner">
+                <div className="skill-card-face skill-card-front">
+                  <span className="skill-label">{group.label}</span>
+                  <div className="skill-planet-wrap"><div className="skill-planet"><span>{index === 0 ? "01" : index === 1 ? "02" : "03"}</span></div><i className="skill-orbit" /><i className="skill-moon" /></div>
+                  <span className="skill-planet-name">{index === 0 ? "MERCURY" : index === 1 ? "JUPITER" : "NEPTUNE"}</span>
+                  <h3>{group.title}</h3>
+                  <div className="skill-tags">{group.items.map((item, itemIndex) => <motion.span key={item} initial={{ opacity: 0, y: 14, filter: "blur(5px)" }} whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }} viewport={{ once: true }} transition={{ duration: 0.35, delay: index * 0.16 + itemIndex * 0.055 }}>{item}</motion.span>)}</div>
+                  <span className="skill-card-index">{isGerman ? "ZUM WENDEN KLICKEN" : "CLICK TO EXPLORE"}</span>
+                </div>
+                <div className="skill-card-face skill-card-back">
+                  <span className="skill-label">{index === 0 ? "MERCURY / PRECISION" : index === 1 ? "JUPITER / GROWTH" : "NEPTUNE / IMAGINATION"}</span>
+                  <div className={"skill-back-planet skill-back-" + group.color}><span>{index === 0 ? "☿" : index === 1 ? "♃" : "♆"}</span></div>
+                  <h3>{index === 0 ? (isGerman ? "Der Blick fürs Detail" : "The detail seeker") : index === 1 ? (isGerman ? "Die Wachstumskraft" : "The growth seeker") : (isGerman ? "Die kreative Entdeckerin" : "The curious explorer")}</h3>
+                  <p>{index === 0 ? (isGerman ? "Du zerlegst komplexe Systeme in verständliche Teile. Präzision, Neugier und klare Interfaces sind deine natürliche Umlaufbahn." : "You like understanding how every part of a system connects. Precision, curiosity, and thoughtful interfaces are your natural orbit.") : index === 1 ? (isGerman ? "Du wächst durch anspruchsvolle Aufgaben — von Frontend-Architektur bis Open Source. Große Ziele, in praktische Schritte zerlegt." : "You grow through ambitious challenges — from frontend architecture to open source. Big goals, broken into practical steps.") : (isGerman ? "Du verbindest technische Logik mit visueller Vorstellungskraft und erkundest gern neue Felder — von Robotik bis Machine Learning." : "You connect engineering logic with visual imagination, and enjoy exploring new fields — from robotics to machine learning.")}</p>
+                  <span className="skill-card-index">{isGerman ? "ZURÜCK ZUR VORDERSEITE" : "CLICK TO RETURN"}</span>
+                </div>
+              </div>
             </motion.article>
           ))}
         </div>
