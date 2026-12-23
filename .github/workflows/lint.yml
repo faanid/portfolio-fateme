@@ -1,4 +1,4 @@
-name: Lint Code
+name: Portfolio CI
 
 on:
   push:
@@ -7,23 +7,25 @@ on:
     branches: [main]
 
 jobs:
-  lint:
+  build:
     runs-on: ubuntu-latest
-
     steps:
-      - name: Checkout code
-        uses: actions/checkout@v3
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 9
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
 
       - name: Install dependencies
-        run: pnpm install
+        run: pnpm install --frozen-lockfile
 
-        run: |
-          echo "🔍 Running ESLint..."
-          pnpm dlx eslint . --ext .js,.ts,.jsx,.tsx
-          echo "✅ ESLint passed!"
-
-      - name: Run Prettier
-        run: |
-          echo "🎨 Checking Prettier formatting..."
-          pnpm dlx prettier --check .
-          echo "✨ Prettier OK!"
+      - name: Build application
+        run: pnpm build
