@@ -366,16 +366,22 @@ export function PortfolioExperience() {
       <SpacecraftTrail />
       <header className="site-header">
         <a href="#home" className="brand-mark" aria-label="Fateme Kharazmi home">
-          <span className="brand-name">FATEME KHARAZMI<small>{isGerman ? "ENTWICKLERIN / CREATIVE THINKER" : "DEVELOPER / CREATIVE THINKER"}</small></span>
+          <span className="brand-name">
+            FATEME KHARAZMI
+            <small className="brand-role">{isGerman ? "SOFTWAREENTWICKLERIN" : "SOFTWARE ENGINEER"}</small>
+          </span>
         </a>
-        <nav className={menuOpen ? "main-nav nav-open" : "main-nav"} aria-label="Main navigation">
-          <a href="#about" onClick={() => setMenuOpen(false)}>{isGerman ? "Über mich" : "About"}</a>
-          <a href="#work" onClick={() => setMenuOpen(false)}>{isGerman ? "Projekte" : "Selected work"}</a>
-          <a href="#skills" onClick={() => setMenuOpen(false)}>{isGerman ? "Skills" : "Stack"}</a>
-          <a href="#experience" onClick={() => setMenuOpen(false)}>{isGerman ? "Erfahrung" : "Experience"}</a>
-          <a href="#education" onClick={() => setMenuOpen(false)}>{isGerman ? "Ausbildung" : "Education"}</a>
-          <a href="#contact" className="nav-contact" onClick={() => setMenuOpen(false)}>{isGerman ? "Kontakt" : "Let's talk"} <ArrowUpRight size={14} /></a>
-        </nav>
+        <div className="nav-dock">
+          <span className="nav-orbit-mark" aria-hidden="true" />
+          <nav className={menuOpen ? "main-nav nav-open" : "main-nav"} aria-label="Main navigation">
+            <a href="#about" onClick={() => setMenuOpen(false)}>{isGerman ? "Über mich" : "About"}</a>
+            <a href="#work" onClick={() => setMenuOpen(false)}>{isGerman ? "Projekte" : "Selected work"}</a>
+            <a href="#skills" onClick={() => setMenuOpen(false)}>{isGerman ? "Skills" : "Stack"}</a>
+            <a href="#experience" onClick={() => setMenuOpen(false)}>{isGerman ? "Erfahrung" : "Experience"}</a>
+            <a href="#education" onClick={() => setMenuOpen(false)}>{isGerman ? "Ausbildung" : "Education"}</a>
+            <a href="#contact" className="nav-contact" onClick={() => setMenuOpen(false)}>{isGerman ? "Kontakt" : "Let's talk"} <ArrowUpRight size={14} /></a>
+          </nav>
+        </div>
         <button className="language-toggle" onClick={() => setLanguage((current) => current === "EN" ? "DE" : "EN")} aria-label={isGerman ? "Switch to English" : "Auf Deutsch wechseln"}>{language === "EN" ? "DE" : "EN"}</button>
         <button className="menu-toggle" onClick={() => setMenuOpen((open) => !open)} aria-label={menuOpen ? "Close menu" : "Open menu"}>
           {menuOpen ? <X size={20} /> : <Menu size={20} />}
