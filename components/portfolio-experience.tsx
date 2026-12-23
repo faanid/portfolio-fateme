@@ -246,7 +246,7 @@ function SpacecraftTrail() {
   );
 }
 
-function JourneySection() {
+function JourneySection({ isGerman }: { isGerman: boolean }) {
   const sectionRef = useRef<HTMLElement>(null);
   const reduceMotion = useReducedMotion();
   const { scrollYProgress } = useScroll({
@@ -256,7 +256,6 @@ function JourneySection() {
   const smoothProgress = useSpring(scrollYProgress, { stiffness: 58, damping: 23, mass: 0.4 });
   const pilotX = useTransform(smoothProgress, [0, 1], reduceMotion ? ["8%", "8%"] : ["8%", "91%"]);
   const pilotY = useTransform(smoothProgress, [0, 0.25, 0.5, 0.75, 1], ["60%", "28%", "68%", "24%", "58%"]);
-  const trackScale = useTransform(smoothProgress, [0, 1], [0.04, 1]);
   const [chapter, setChapter] = useState(1);
   useMotionValueEvent(smoothProgress, "change", (value) => {
     setChapter(value < 0.25 ? 1 : value < 0.5 ? 2 : value < 0.75 ? 3 : 4);
@@ -270,8 +269,8 @@ function JourneySection() {
           <motion.span className="chapter-counter">SECTOR <strong>{chapter}</strong> / 04</motion.span>
         </div>
         <div className="journey-copy">
-          <p className="micro-label">A PERSONAL MISSION THROUGH THE UNIVERSE</p>
-          <h2>One curious mind.<br /><span className="text-gradient">Infinite orbit.</span></h2>
+          <p className="micro-label">{isGerman ? "EINE PERSÖNLICHE REISE DURCH DAS UNIVERSUM" : "A PERSONAL MISSION THROUGH THE UNIVERSE"}</p>
+          <h2>{isGerman ? <>Ein neugieriger Geist.<br /><span className="text-gradient">Unendliche Umlaufbahn.</span></> : <>One curious mind.<br /><span className="text-gradient">Infinite orbit.</span></>}</h2>
           <p className="journey-description">{isGerman ? "Von den Grundlagen der Elektrotechnik bis zur Entwicklung digitaler Produkte — jeder Orbit steht für ein neues Kapitel." : "From engineering foundations to building products — every orbit marks a new chapter."}</p>
         </div>
         <div className="solar-system" aria-label="A scroll-driven journey through four planets">
@@ -409,7 +408,7 @@ export function PortfolioExperience() {
       </div>
 
       <section id="about" className="about-section section-pad">
-        <div className="section-index">01 <span>— ABOUT</span></div>
+        <div className="section-index">01 <span>— {isGerman ? "ÜBER MICH" : "ABOUT"}</span></div>
         <div className="about-layout">
           <div className="about-heading">
             <SectionEyebrow>{isGerman ? "ENTWICKLERIN MIT EINER ANDEREN PERSPEKTIVE" : "A DEVELOPER WITH A DIFFERENT ANGLE"}</SectionEyebrow>
@@ -442,16 +441,16 @@ export function PortfolioExperience() {
         </div>
       </section>
 
-      <JourneySection />
+      <JourneySection isGerman={isGerman} />
 
       <section id="work" className="work-section section-pad">
-        <div className="section-index">02 <span>— SELECTED WORK</span></div>
+        <div className="section-index">02 <span>— {isGerman ? "AUSGEWÄHLTE PROJEKTE" : "SELECTED WORK"}</span></div>
         <div className="work-heading">
           <div>
-            <SectionEyebrow>THINGS I'VE BUILT</SectionEyebrow>
-            <h2>Proof in the<br /><span className="text-gradient">pixels.</span></h2>
+            <SectionEyebrow>{isGerman ? "MEINE PROJEKTE" : "THINGS I'VE BUILT"}</SectionEyebrow>
+            <h2>{isGerman ? <>Ideen werden<br /><span className="text-gradient">Realität.</span></> : <>Proof in the<br /><span className="text-gradient">pixels.</span></>}</h2>
           </div>
-          <p>A selection of product work, experiments, and engineering projects. Each one taught me something worth keeping.</p>
+          <p>{isGerman ? "Eine Auswahl aus Produktentwicklung, Experimenten und Engineering-Projekten — jedes davon hat mich etwas Wichtiges gelehrt." : "A selection of product work, experiments, and engineering projects. Each one taught me something worth keeping."}</p>
         </div>
         <div className="project-toolbar">
           <div className="project-filters" aria-label="Filter projects">
@@ -514,11 +513,11 @@ export function PortfolioExperience() {
       </section>
 
       <section id="skills" className="skills-section section-pad">
-        <div className="section-index">03 <span>— THE TOOLKIT</span></div>
+        <div className="section-index">03 <span>— {isGerman ? "TOOLKIT" : "THE TOOLKIT"}</span></div>
         <div className="skills-heading">
-          <SectionEyebrow>THE CONSTELLATION OF MY TOOLKIT</SectionEyebrow>
-          <h2>Every skill has<br /><span className="text-gradient">its own orbit.</span></h2>
-          <p>I choose technology to solve the problem — not the other way around.</p>
+          <SectionEyebrow>{isGerman ? "DAS STERNBILD MEINER FÄHIGKEITEN" : "THE CONSTELLATION OF MY TOOLKIT"}</SectionEyebrow>
+          <h2>{isGerman ? <>Jede Fähigkeit hat<br /><span className="text-gradient">ihre eigene Umlaufbahn.</span></> : <>Every skill has<br /><span className="text-gradient">its own orbit.</span></>}</h2>
+          <p>{isGerman ? "Ich wähle Technologien, um Probleme zu lösen — nicht umgekehrt." : "I choose technology to solve the problem — not the other way around."}</p>
         </div>
         <div className="skill-grid skill-constellation">
           {skillGroups.map((group, index) => (
@@ -547,12 +546,12 @@ export function PortfolioExperience() {
       </section>
 
       <section id="experience" className="experience-section section-pad">
-        <div className="section-index">04 <span>— EXPERIENCE</span></div>
+        <div className="section-index">04 <span>— {isGerman ? "ERFAHRUNG" : "EXPERIENCE"}</span></div>
         <div className="experience-layout">
           <div className="experience-heading">
-            <SectionEyebrow>WHERE I'VE MADE AN IMPACT</SectionEyebrow>
-            <h2>Built with<br /><span className="text-gradient">good people.</span></h2>
-            <p>Real products, real constraints, and the kind of teamwork that makes the work better.</p>
+            <SectionEyebrow>{isGerman ? "WO ICH ETWAS BEWIRKT HABE" : "WHERE I'VE MADE AN IMPACT"}</SectionEyebrow>
+            <h2>{isGerman ? <>Gemeinsam<br /><span className="text-gradient">mehr erreicht.</span></> : <>Built with<br /><span className="text-gradient">good people.</span></>}</h2>
+            <p>{isGerman ? "Echte Produkte, echte Anforderungen und Teamarbeit, die Ergebnisse besser macht." : "Real products, real constraints, and the kind of teamwork that makes the work better."}</p>
           </div>
           <div className="experience-list">
             {experience.map((item, index) => (
@@ -572,10 +571,10 @@ export function PortfolioExperience() {
       <section id="contact" className="contact-section">
         <div className="contact-grid" />
         <div className="contact-content">
-          <SectionEyebrow>HAVE SOMETHING GOOD IN MIND?</SectionEyebrow>
-          <h2>Let's make<br /><span>it happen.</span></h2>
-          <p>Have a product to build, a team to join, or an interesting problem to solve? My inbox is open.</p>
-          <a className="contact-button" href="mailto:fatemekharazmie@gmail.com">Start a conversation <ArrowUpRight size={18} /></a>
+          <SectionEyebrow>{isGerman ? "EINE GUTE IDEE IM KOPF?" : "HAVE SOMETHING GOOD IN MIND?"}</SectionEyebrow>
+          <h2>{isGerman ? <>Lass uns<br /><span>loslegen.</span></> : <>Let's make<br /><span>it happen.</span></>}</h2>
+          <p>{isGerman ? "Du hast ein Produkt, ein Team oder eine spannende Herausforderung? Schreib mir gerne." : "Have a product to build, a team to join, or an interesting problem to solve? My inbox is open."}</p>
+          <a className="contact-button" href="mailto:fatemekharazmie@gmail.com">{isGerman ? "Gespräch beginnen" : "Start a conversation"} <ArrowUpRight size={18} /></a>
           <div className="contact-bottom">
             <a href="mailto:fatemekharazmie@gmail.com"><Mail size={15} /> fatemekharazmie@gmail.com</a>
             <div>{socials.slice(0, 2).map(({ label, href, Icon }) => <a key={label} href={href} target="_blank" rel="noreferrer" aria-label={label}><Icon size={17} /></a>)}</div>
