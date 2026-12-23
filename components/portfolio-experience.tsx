@@ -289,7 +289,6 @@ function JourneySection() {
           <motion.div className="pilot-position" style={{ x: pilotX, y: pilotY }}>
             <SpacePilot />
           </motion.div>
-          <motion.div className="solar-progress" style={{ scaleX: trackScale }} />
           <div className="solar-hud"><span><i /> SCROLL TO NAVIGATE</span><span>GRAVITY: CURIOSITY</span></div>
         </div>
         <div className="journey-footnote"><span>PERSONAL LOG · 4 PLANETARY STOPS</span><span>KEEP EXPLORING <ArrowDown size={13} /></span></div>
@@ -300,9 +299,12 @@ function JourneySection() {
 
 export function PortfolioExperience() {
   const [activeProject, setActiveProject] = useState(0);
-  const [filter, setFilter] = useState("ALL");
+  const [filter, setFilter] = useState("FRONTEND");
   const [menuOpen, setMenuOpen] = useState(false);
-  const visibleProjects = projects.filter((project) => filter === "ALL" || project.kind.includes(filter));
+  const [language, setLanguage] = useState<"EN" | "DE">("EN");
+  const [flippedSkill, setFlippedSkill] = useState<number | null>(null);
+  const isGerman = language === "DE";
+  const visibleProjects = projects.filter((project) => project.kind.includes(filter));
   const selectedProject = visibleProjects[Math.min(activeProject, visibleProjects.length - 1)] ?? projects[0];
 
   const moveProject = (direction: number) => {
@@ -311,11 +313,11 @@ export function PortfolioExperience() {
 
   return (
     <main className="portfolio-shell">
+      <div className="space-background" aria-hidden="true"><span className="star-layer star-layer-one" /><span className="star-layer star-layer-two" /><span className="star-layer star-layer-three" /></div>
       <SpacecraftTrail />
       <header className="site-header">
         <a href="#home" className="brand-mark" aria-label="Fateme Kharazmi home">
-          <span className="brand-symbol">f<span>.</span></span>
-          <span className="brand-name">FATEME KHARAZMI<small>DEVELOPER / CREATIVE THINKER</small></span>
+          <span className="brand-name">FATEME KHARAZMI<small>{isGerman ? "ENTWICKLERIN / CREATIVE THINKER" : "DEVELOPER / CREATIVE THINKER"}</small></span>
         </a>
         <nav className={menuOpen ? "main-nav nav-open" : "main-nav"} aria-label="Main navigation">
           <a href="#about" onClick={() => setMenuOpen(false)}>About</a>
@@ -324,6 +326,7 @@ export function PortfolioExperience() {
           <a href="#experience" onClick={() => setMenuOpen(false)}>Experience</a>
           <a href="#contact" className="nav-contact" onClick={() => setMenuOpen(false)}>Let's talk <ArrowUpRight size={14} /></a>
         </nav>
+        <button className="language-toggle" onClick={() => setLanguage((current) => current === "EN" ? "DE" : "EN")} aria-label={isGerman ? "Switch to English" : "Auf Deutsch wechseln"}>{language === "EN" ? "DE" : "EN"}</button>
         <button className="menu-toggle" onClick={() => setMenuOpen((open) => !open)} aria-label={menuOpen ? "Close menu" : "Open menu"}>
           {menuOpen ? <X size={20} /> : <Menu size={20} />}
         </button>
@@ -341,7 +344,7 @@ export function PortfolioExperience() {
             transition={{ duration: 0.7 }}
           >
             <span className="status-pulse" />
-            AVAILABLE FOR THE RIGHT OPPORTUNITY
+            {isGerman ? "OFFEN FÜR DIE RICHTIGE GELEGENHEIT" : "AVAILABLE FOR THE RIGHT OPPORTUNITY"}
           </motion.div>
           <motion.h1
             initial={{ opacity: 0, y: 28 }}
@@ -376,6 +379,7 @@ export function PortfolioExperience() {
         >
           <div className="object-ring ring-a" />
           <div className="object-ring ring-b" />
+          <span className="orbit-satellite satellite-a" /><span className="orbit-satellite satellite-b" />
           <div className="object-core">
             <span className="core-top">CREATIVE<br />ENGINEERING</span>
             <Braces className="core-icon" strokeWidth={1.2} />
@@ -458,7 +462,7 @@ export function PortfolioExperience() {
         </div>
         <div className="project-toolbar">
           <div className="project-filters" aria-label="Filter projects">
-            {["ALL", "FRONTEND", "BACKEND", "ENGINEERING"].map((item) => (
+            {["FRONTEND", "BACKEND", "ENGINEERING"].map((item) => (
               <button key={item} className={filter === item ? "filter-active" : ""} onClick={() => { setFilter(item); setActiveProject(0); }}>{item}</button>
             ))}
           </div>
@@ -552,7 +556,6 @@ export function PortfolioExperience() {
                   <p>{item.detail}</p>
                   <div className="experience-tags">{item.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
                 </div>
-                <ArrowUpRight className="experience-arrow" size={19} />
               </motion.article>
             ))}
           </div>
@@ -574,12 +577,6 @@ export function PortfolioExperience() {
         <div className="contact-stamp">LET'S<br />BUILD<br />SOMETHING<br /><b>REAL.</b></div>
       </section>
 
-      <footer className="site-footer">
-        <a href="#home" className="footer-brand">F<span>.</span>K</a>
-        <span>DESIGNED & BUILT WITH INTENTION.</span>
-        <span>© {new Date().getFullYear()} FATEME KHARAZMI</span>
-        <a href="#home" className="back-top">BACK TO TOP ↑</a>
-      </footer>
     </main>
   );
 }
