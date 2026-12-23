@@ -645,7 +645,7 @@ export function PortfolioExperience() {
                   <div className="experience-company-head">
                     <div className="experience-company-identity">
                       <span className="experience-company-mark" aria-hidden="true">{group.company.slice(0, 1)}</span>
-                      <div><h3>{group.company}</h3><span>{isGerman ? "Mehrere Positionen" : group.items.length > 1 ? group.items.length + " roles" : "Position"}</span></div>
+                      <div><h3>{group.company}</h3><span>{isGerman ? (group.items.length > 1 ? "Mehrere Positionen" : "Position") : group.items.length > 1 ? group.items.length + " roles" : "Position"}</span></div>
                     </div>
                     <span className="experience-company-period">{companyPeriod}</span>
                   </div>
