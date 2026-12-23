@@ -77,7 +77,7 @@ const projects = [
       "A responsive architecture studio portfolio with project galleries, detail pages, and validated contact flows.",
     stack: ["Next.js", "React", "TypeScript", "Tailwind"],
     href: "https://cyberia-tech-challenge.netlify.app/",
-    code: "https://github.com/faanid/cyberia-tech-challenge",
+    code: "",
     art: "cyberia",
     featured: false,
   },

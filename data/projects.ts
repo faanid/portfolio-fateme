@@ -39,7 +39,7 @@ export const projects: Project[] = [
     technologies: ["Next.js", "React.js", "TypeScript", "Tailwind CSS", "Responsive Design"],
     image_url: "/images/cyberiaa.jpg",
     live_url: "https://cyberia-tech-challenge.netlify.app/",
-    github_url: "https://github.com/faanid/cyberia-tech-challenge",
+    github_url: null,
     featured: true,
     created_at: "2025-08-01T00:00:00.000Z",
   },
