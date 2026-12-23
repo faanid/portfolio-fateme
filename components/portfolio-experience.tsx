@@ -489,6 +489,17 @@ export function PortfolioExperience() {
           <div><strong>∞</strong><span>Always<br />learning</span></div>
           <div className="stat-note"><Sparkles size={19} /><span>Good software should<br />feel effortless.</span></div>
         </div>
+        <div className="credential-strip">
+          <span className="credential-heading">{isGerman ? "ZERTIFIKATE & AUSZEICHNUNGEN" : "CERTIFICATIONS & RECOGNITION"}</span>
+          <div className="credential-list">
+            <span>Advanced Robotics</span>
+            <span>Python Programming</span>
+            <span>MATLAB Certified</span>
+            <span>Advanced Arduino & Proteus</span>
+            <span>Technology Olympiad — Front-End Finalist</span>
+            <span>GoldenCode · Golrang Future Stars</span>
+          </div>
+        </div>
       </section>
 
       <JourneySection isGerman={isGerman} />
