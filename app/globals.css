@@ -738,3 +738,38 @@ body { background: var(--space-void); }
 @media (prefers-reduced-motion: reduce) {
   .space-background:before, .space-background:after, .star-layer, .planet-orbit, .planet, .skill-orbit, .skill-moon, .skill-planet-wrap, .space-dust, .object-ring, .orbit-satellite { animation: none !important; }
 }
+
+
+/* Additional orbit motion polish */
+.hero-orbit {
+  animation: orbit-revolution 72s linear infinite;
+  transform-origin: 50% 50%;
+}
+.orbit-two { animation-duration: 48s; animation-direction: reverse; }
+.hero-orbit:after {
+  content: "";
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  top: 10%;
+  left: 18%;
+  border-radius: 50%;
+  background: #d8f8ff;
+  box-shadow: 0 0 18px 5px rgba(121,228,242,.5);
+}
+.orbit-two:after {
+  width: 6px;
+  height: 6px;
+  top: 78%;
+  left: 81%;
+  background: #d4c3ff;
+  box-shadow: 0 0 16px 4px rgba(167,139,250,.55);
+}
+@keyframes planet-spin { to { rotate: 360deg; } }
+.site-header { overflow: hidden; }
+@media (max-width: 720px) {
+  .site-header { padding-inline: 18px; }
+  .brand-name { font-size: 10px; }
+  .brand-name small { font-size: 8px; }
+  .language-toggle { flex-shrink: 0; }
+}
