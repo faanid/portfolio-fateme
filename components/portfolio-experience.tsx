@@ -120,6 +120,42 @@ const projects = [
     art: "award",
     featured: false,
   },
+  {
+    id: "code-racer",
+    number: "08",
+    name: "Code Racer",
+    kind: "FULL-STACK · OPEN SOURCE",
+    description: "A real-time multiplayer coding experience built as a monorepo, with a dedicated WebSocket service and shared application packages.",
+    stack: ["TypeScript", "React", "WebSocket", "Node.js"],
+    href: "",
+    code: "https://github.com/faanid/code-racer",
+    art: "race",
+    featured: true,
+  },
+  {
+    id: "cybersecurity-labs",
+    number: "09",
+    name: "Cybersecurity Labs",
+    kind: "ENGINEERING · SECURITY",
+    description: "A learning-in-public repository covering application security, authentication, cryptography, operating systems, networking, and practical labs.",
+    stack: ["Security", "Cryptography", "Networking", "Linux"],
+    href: "",
+    code: "https://github.com/faanid/cyber-security-labs-sbu",
+    art: "security",
+    featured: true,
+  },
+  {
+    id: "obstacle-robot",
+    number: "10",
+    name: "Obstacle-Avoiding Robot",
+    kind: "ENGINEERING · ROBOTICS",
+    description: "An Arduino-based autonomous robot that detects nearby obstacles and changes direction to navigate around them.",
+    stack: ["Arduino", "C++", "Sensors", "Embedded Systems"],
+    href: "",
+    code: "https://github.com/faanid/robot-obstacle_avoidance",
+    art: "robot",
+    featured: true,
+  },
 ];
 
 const skillGroups = [
@@ -139,7 +175,7 @@ const skillGroups = [
     label: "03 / BEYOND UI",
     title: "Engineering",
     color: "orange",
-    items: ["Node.js", "Express", "MongoDB", "Git", "GitHub", "Storybook", "Jest", "Vite", "Figma"],
+    items: ["Node.js", "Express", "MongoDB", "Python", "C++", "Arduino", "Git", "GitHub", "Storybook", "Jest", "Vite", "Figma"],
   },
 ];
 
