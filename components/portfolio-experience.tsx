@@ -272,7 +272,7 @@ function JourneySection() {
         <div className="journey-copy">
           <p className="micro-label">A PERSONAL MISSION THROUGH THE UNIVERSE</p>
           <h2>One curious mind.<br /><span className="text-gradient">Infinite orbit.</span></h2>
-          <p className="journey-description">From engineering foundations to building products — every orbit marks a new chapter.</p>
+          <p className="journey-description">{isGerman ? "Von den Grundlagen der Elektrotechnik bis zur Entwicklung digitaler Produkte — jeder Orbit steht für ein neues Kapitel." : "From engineering foundations to building products — every orbit marks a new chapter."}</p>
         </div>
         <div className="solar-system" aria-label="A scroll-driven journey through four planets">
           <div className="space-dust dust-a" /><div className="space-dust dust-b" /><div className="space-dust dust-c" />
@@ -320,11 +320,11 @@ export function PortfolioExperience() {
           <span className="brand-name">FATEME KHARAZMI<small>{isGerman ? "ENTWICKLERIN / CREATIVE THINKER" : "DEVELOPER / CREATIVE THINKER"}</small></span>
         </a>
         <nav className={menuOpen ? "main-nav nav-open" : "main-nav"} aria-label="Main navigation">
-          <a href="#about" onClick={() => setMenuOpen(false)}>About</a>
-          <a href="#work" onClick={() => setMenuOpen(false)}>Selected work</a>
-          <a href="#skills" onClick={() => setMenuOpen(false)}>Stack</a>
-          <a href="#experience" onClick={() => setMenuOpen(false)}>Experience</a>
-          <a href="#contact" className="nav-contact" onClick={() => setMenuOpen(false)}>Let's talk <ArrowUpRight size={14} /></a>
+          <a href="#about" onClick={() => setMenuOpen(false)}>{isGerman ? "Über mich" : "About"}</a>
+          <a href="#work" onClick={() => setMenuOpen(false)}>{isGerman ? "Projekte" : "Selected work"}</a>
+          <a href="#skills" onClick={() => setMenuOpen(false)}>{isGerman ? "Skills" : "Stack"}</a>
+          <a href="#experience" onClick={() => setMenuOpen(false)}>{isGerman ? "Erfahrung" : "Experience"}</a>
+          <a href="#contact" className="nav-contact" onClick={() => setMenuOpen(false)}>{isGerman ? "Kontakt" : "Let's talk"} <ArrowUpRight size={14} /></a>
         </nav>
         <button className="language-toggle" onClick={() => setLanguage((current) => current === "EN" ? "DE" : "EN")} aria-label={isGerman ? "Switch to English" : "Auf Deutsch wechseln"}>{language === "EN" ? "DE" : "EN"}</button>
         <button className="menu-toggle" onClick={() => setMenuOpen((open) => !open)} aria-label={menuOpen ? "Close menu" : "Open menu"}>
@@ -362,12 +362,11 @@ export function PortfolioExperience() {
             transition={{ duration: 0.8, delay: 0.2 }}
           >
             <p className="hero-intro">
-              I'm Fateme — a frontend developer crafting thoughtful digital
-              experiences with <b>React, Next.js & TypeScript.</b>
+              {isGerman ? <>Ich bin Fateme — Frontend-Entwicklerin und entwickle durchdachte digitale Erlebnisse mit <b>React, Next.js & TypeScript.</b></> : <>I'm Fateme — a frontend developer crafting thoughtful digital experiences with <b>React, Next.js & TypeScript.</b></>}
             </p>
             <div className="hero-actions">
-              <a className="button-primary" href="#work">Explore my work <ArrowUpRight size={16} /></a>
-              <a className="button-text" href="mailto:fatemekharazmie@gmail.com">Get in touch <ArrowRight size={15} /></a>
+              <a className="button-primary" href="#work">{isGerman ? "Projekte entdecken" : "Explore my work"} <ArrowUpRight size={16} /></a>
+              <a className="button-text" href="mailto:fatemekharazmie@gmail.com">{isGerman ? "Kontakt aufnehmen" : "Get in touch"} <ArrowRight size={15} /></a>
             </div>
           </motion.div>
         </div>
@@ -392,7 +391,7 @@ export function PortfolioExperience() {
         </motion.div>
         <div className="hero-meta">
           <span>BASED IN EUROPE · WORKING WORLDWIDE</span>
-          <span>SCROLL TO EXPLORE <ArrowDown size={13} /></span>
+          <span>{isGerman ? "SCROLLEN ZUM ENTDECKEN" : "SCROLL TO EXPLORE"} <ArrowDown size={13} /></span>
         </div>
         <div className="hero-side-note">INDEPENDENT MIND. COLLABORATIVE SPIRIT.</div>
       </section>
@@ -413,24 +412,18 @@ export function PortfolioExperience() {
         <div className="section-index">01 <span>— ABOUT</span></div>
         <div className="about-layout">
           <div className="about-heading">
-            <SectionEyebrow>A DEVELOPER WITH A DIFFERENT ANGLE</SectionEyebrow>
-            <h2>Curiosity is my<br /><span className="text-gradient">favorite tool.</span></h2>
+            <SectionEyebrow>{isGerman ? "ENTWICKLERIN MIT EINER ANDEREN PERSPEKTIVE" : "A DEVELOPER WITH A DIFFERENT ANGLE"}</SectionEyebrow>
+            <h2>{isGerman ? <>Neugier ist mein<br /><span className="text-gradient">wichtigstes Werkzeug.</span></> : <>Curiosity is my<br /><span className="text-gradient">favorite tool.</span></>}</h2>
           </div>
           <div className="about-copy">
             <p className="about-lead">
-              I’m a frontend developer with an engineering mindset and a soft
-              spot for the details people feel, even when they don't notice them.
+              {isGerman ? "Ich bin Frontend-Entwicklerin mit technischem Denken und einem Blick für Details, die digitale Produkte intuitiv machen." : "I’m a frontend developer with an engineering mindset and a soft spot for the details people feel, even when they don't notice them."}
             </p>
             <p>
-              My background in electrical engineering shaped the way I approach
-              software: understand the system, question assumptions, and make
-              every part work together. Today, I focus on building clear,
-              responsive, and maintainable web products.
+              {isGerman ? "Mein Hintergrund in Elektrotechnik prägt meine Herangehensweise an Software: Systeme verstehen, Annahmen hinterfragen und Komponenten sinnvoll verbinden. Heute entwickle ich klare, responsive und wartbare Webprodukte." : "My background in electrical engineering shaped the way I approach software: understand the system, question assumptions, and make every part work together. Today, I focus on building clear, responsive, and maintainable web products."}
             </p>
             <p>
-              I enjoy collaborating with designers and engineers, turning
-              complex requirements into useful interfaces, and continuously
-              improving the quality behind the pixels.
+              {isGerman ? "Ich arbeite gerne mit Designern und Entwicklern zusammen, übersetze komplexe Anforderungen in nützliche Interfaces und verbessere kontinuierlich die Qualität hinter den Pixeln." : "I enjoy collaborating with designers and engineers, turning complex requirements into useful interfaces, and continuously improving the quality behind the pixels."}
             </p>
             <div className="social-row">
               {socials.map(({ label, href, Icon }) => (
@@ -466,7 +459,7 @@ export function PortfolioExperience() {
               <button key={item} className={filter === item ? "filter-active" : ""} onClick={() => { setFilter(item); setActiveProject(0); }}>{item}</button>
             ))}
           </div>
-          <span className="project-count">SHOWING {String(visibleProjects.length).padStart(2, "0")} PROJECTS</span>
+          <span className="project-count">{isGerman ? "PROJEKTE" : "SHOWING"} {String(visibleProjects.length).padStart(2, "0")} {isGerman ? "PROJEKTE" : "PROJECTS"}</span>
         </div>
         <div className="project-showcase">
           <motion.div
@@ -536,7 +529,7 @@ export function PortfolioExperience() {
             </motion.article>
           ))}
         </div>
-        <div className="skills-note"><span className="note-line" /><p>Currently exploring: <b>Node.js · System Design · Docker · Go</b></p><span className="note-line" /></div>
+        <div className="skills-note"><span className="note-line" /><p>{isGerman ? "Aktuell im Fokus:" : "Currently exploring:"} <b>Machine Learning · Node.js · System Design · Docker · Go</b></p><span className="note-line" /></div>
       </section>
 
       <section id="experience" className="experience-section section-pad">
