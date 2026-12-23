@@ -684,7 +684,7 @@ export function PortfolioExperience() {
             <span className="footer-orbit footer-orbit-one" />
             <span className="footer-orbit footer-orbit-two" />
             <span className="footer-planet" />
-            <span className="footer-astronaut"><SpacePilot /></span>
+            <div className="footer-astronaut"><SpacePilot /></div>
             <span className="footer-flight-label">EXPLORER_01 · FK</span>
           </div>
         </div>
