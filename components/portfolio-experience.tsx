@@ -236,6 +236,13 @@ const experience = [
   },
 ];
 
+const experienceGroups = experience.reduce<Array<{ company: string; items: typeof experience }>>((groups, item) => {
+  const existing = groups.find((group) => group.company === item.company);
+  if (existing) existing.items.push(item);
+  else groups.push({ company: item.company, items: [item] });
+  return groups;
+}, []);
+
 const socials = [
   { label: "GitHub", href: "https://github.com/faanid", Icon: Github },
   { label: "LinkedIn", href: "https://www.linkedin.com/in/fateme-kharazmi/", Icon: Linkedin },
@@ -622,16 +629,37 @@ export function PortfolioExperience() {
             <p>{isGerman ? "Echte Produkte, echte Anforderungen und Teamarbeit, die Ergebnisse besser macht." : "Real products, real constraints, and the kind of teamwork that makes the work better."}</p>
           </div>
           <div className="experience-list">
-            {experience.map((item, index) => (
-              <motion.article key={item.company + "-" + item.role} className="experience-item" initial={{ opacity: 0, x: 18 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: index * 0.12 }}>
-                <span className="experience-period">{item.period}</span>
-                <div className="experience-main">
-                  <div className="experience-title"><h3>{item.company}</h3><span>{isGerman ? item.roleDE : item.role}</span></div>
-                  <p>{isGerman ? item.detailDE : item.detail}</p>
-                  <div className="experience-tags">{item.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
-                </div>
-              </motion.article>
-            ))}
+            {experienceGroups.map((group, groupIndex) => {
+              const earliest = group.items[group.items.length - 1].period.split(" — ")[0];
+              const latest = group.items[0].period.split(" — ")[1];
+              const companyPeriod = earliest + " — " + latest;
+              return (
+                <motion.article key={group.company} className="experience-company" initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: groupIndex * 0.12 }}>
+                  <div className="experience-company-head">
+                    <div className="experience-company-identity">
+                      <span className="experience-company-mark" aria-hidden="true">{group.company.slice(0, 1)}</span>
+                      <div><h3>{group.company}</h3><span>{isGerman ? "Mehrere Positionen" : group.items.length > 1 ? group.items.length + " roles" : "Position"}</span></div>
+                    </div>
+                    <span className="experience-company-period">{companyPeriod}</span>
+                  </div>
+                  <div className="experience-roles">
+                    {group.items.map((item) => (
+                      <div className="experience-role" key={item.role}>
+                        <span className="experience-role-node" aria-hidden="true" />
+                        <div className="experience-role-content">
+                          <div className="experience-role-heading">
+                            <h4>{isGerman ? item.roleDE : item.role}</h4>
+                            <span>{item.period}</span>
+                          </div>
+                          <p>{isGerman ? item.detailDE : item.detail}</p>
+                          <div className="experience-tags">{item.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </motion.article>
+              );
+            })}
           </div>
         </div>
       </section>
