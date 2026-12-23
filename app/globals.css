@@ -823,3 +823,20 @@ body { background: var(--space-void); }
 @media (prefers-reduced-motion:reduce) {
   .footer-astronaut,.footer-orbit-one,.footer-orbit-two { animation:none !important; }
 }
+
+
+.education-section { background:radial-gradient(ellipse at 82% 45%,rgba(72,105,177,.13),transparent 48%) !important; }
+.education-heading { max-width:900px; margin-top:42px; }
+.education-heading h2 { margin:20px 0 0; font-size:clamp(42px,5.7vw,76px); line-height:1.02; letter-spacing:-.07em; font-weight:650; }
+.education-list { margin-top:58px; border-top:1px solid rgba(147,171,255,.18); }
+.education-item { display:grid; grid-template-columns:220px 1fr 90px; align-items:center; gap:28px; padding:27px 0; border-bottom:1px solid rgba(147,171,255,.18); }
+.education-period { color:#91a2c6; font:10px var(--font-geist-mono),monospace; letter-spacing:.1em; }
+.education-item h3 { margin:0 0 8px; color:#f0f3ff; font-size:19px; font-weight:600; }
+.education-item p { margin:0; color:#aab8d5; font-size:14px; line-height:1.6; }
+.education-level { justify-self:end; color:#9cecff; font:11px var(--font-geist-mono),monospace; letter-spacing:.16em; }
+@media (max-width:720px) {
+  .education-item { grid-template-columns:1fr auto; gap:12px; }
+  .education-period { grid-column:1 / -1; }
+  .education-item h3 { font-size:17px; }
+  .education-item p { font-size:13px; }
+}
