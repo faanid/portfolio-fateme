@@ -177,21 +177,36 @@ function SectionEyebrow({ children }: { children: React.ReactNode }) {
   );
 }
 
-function PixelCharacter() {
+function SpacePilot() {
   return (
-    <div className="pixel-character" aria-label="A tiny pixel character walking through the portfolio">
-      <div className="pixel-shadow" />
-      <div className="pixel-sprite">
-        <i className="pixel-hair" />
-        <i className="pixel-face" />
-        <i className="pixel-body" />
-        <i className="pixel-arm pixel-arm-left" />
-        <i className="pixel-arm pixel-arm-right" />
-        <i className="pixel-leg pixel-leg-left" />
-        <i className="pixel-leg pixel-leg-right" />
-      </div>
-      <span className="pixel-label">FATEME.EXE</span>
+    <div className="space-pilot" aria-label="A tiny astronaut exploring the solar system">
+      <span className="pilot-shadow" />
+      <span className="pilot-backpack" />
+      <span className="pilot-helmet"><i /><b /></span>
+      <span className="pilot-body" />
+      <span className="pilot-boot pilot-boot-left" />
+      <span className="pilot-boot pilot-boot-right" />
+      <span className="pilot-label">EXPLORER_01</span>
     </div>
+  );
+}
+
+function SpacecraftTrail() {
+  const { scrollYProgress } = useScroll();
+  const progress = useSpring(scrollYProgress, { stiffness: 55, damping: 24, mass: 0.4 });
+  const x = useTransform(progress, [0, 1], ["5vw", "86vw"]);
+  const y = useTransform(progress, [0, 1], ["13vh", "82vh"]);
+  const rotate = useTransform(progress, [0, 0.5, 1], [-12, 8, 24]);
+  const scale = useTransform(progress, [0, 0.08, 0.92, 1], [0.72, 1, 1, 0.72]);
+  return (
+    <motion.div className="scrolling-spacecraft" style={{ x, y, rotate, scale }} aria-hidden="true">
+      <span className="ship-aura" />
+      <span className="ship-wing ship-wing-left" />
+      <span className="ship-wing ship-wing-right" />
+      <span className="ship-hull"><i /><b /></span>
+      <span className="ship-engine"><i /></span>
+      <span className="ship-trail" />
+    </motion.div>
   );
 }
 
@@ -202,17 +217,10 @@ function JourneySection() {
     target: sectionRef,
     offset: ["start start", "end end"],
   });
-  const smoothProgress = useSpring(scrollYProgress, {
-    stiffness: 70,
-    damping: 22,
-    mass: 0.35,
-  });
-  const characterX = useTransform(
-    smoothProgress,
-    [0, 1],
-    reduceMotion ? ["8vw", "8vw"] : ["7vw", "83vw"],
-  );
-  const trackScale = useTransform(smoothProgress, [0, 1], [0.08, 1]);
+  const smoothProgress = useSpring(scrollYProgress, { stiffness: 58, damping: 23, mass: 0.4 });
+  const pilotX = useTransform(smoothProgress, [0, 1], reduceMotion ? ["8%", "8%"] : ["8%", "91%"]);
+  const pilotY = useTransform(smoothProgress, [0, 0.25, 0.5, 0.75, 1], ["60%", "28%", "68%", "24%", "58%"]);
+  const trackScale = useTransform(smoothProgress, [0, 1], [0.04, 1]);
   const [chapter, setChapter] = useState(1);
   useMotionValueEvent(smoothProgress, "change", (value) => {
     setChapter(value < 0.25 ? 1 : value < 0.5 ? 2 : value < 0.75 ? 3 : 4);
@@ -222,77 +230,33 @@ function JourneySection() {
     <section ref={sectionRef} id="journey" className="journey-section">
       <div className="journey-sticky">
         <div className="journey-topline">
-          <SectionEyebrow>THE SCROLL QUEST</SectionEyebrow>
-          <motion.span className="chapter-counter">
-            LEVEL <strong>{chapter}</strong> / 04
-          </motion.span>
+          <SectionEyebrow>THE SOLAR SYSTEM LOG</SectionEyebrow>
+          <motion.span className="chapter-counter">SECTOR <strong>{chapter}</strong> / 04</motion.span>
         </div>
         <div className="journey-copy">
-          <p className="micro-label">A LITTLE BIT OF MY STORY</p>
-          <h2>
-            From circuits
-            <br />
-            to <span className="text-gradient">interfaces.</span>
-          </h2>
-          <p className="journey-description">
-            An engineer's curiosity, a developer's mindset, and a love for
-            making the complex feel simple.
-          </p>
+          <p className="micro-label">A PERSONAL MISSION THROUGH THE UNIVERSE</p>
+          <h2>One curious mind.<br /><span className="text-gradient">Infinite orbit.</span></h2>
+          <p className="journey-description">From engineering foundations to building products — every orbit marks a new chapter.</p>
         </div>
-
-        <div className="game-world" aria-label="A scrolling pixel-art journey with four milestones">
-          <div className="game-sky">
-            <span className="pixel-cloud cloud-one" />
-            <span className="pixel-cloud cloud-two" />
-            <span className="pixel-star star-one">✳</span>
-            <span className="pixel-star star-two">✦</span>
-            <span className="game-coordinate">WORLD_01 / 2026</span>
-          </div>
-          <div className="game-hills">
-            <span className="hill hill-back" />
-            <span className="hill hill-front" />
-          </div>
-          <div className="game-ground">
-            <div className="ground-grid" />
-            <div className="ground-path" />
-            <div className="milestone milestone-one">
-              <span className="milestone-icon">⌘</span>
-              <span className="milestone-year">01 / ROOTS</span>
-              <strong>Engineering</strong>
-              <small>Problem-solving foundation</small>
-            </div>
-            <div className="milestone milestone-two">
-              <span className="milestone-icon">{"</>"}</span>
-              <span className="milestone-year">02 / BUILD</span>
-              <strong>Frontend craft</strong>
-              <small>React · TypeScript · UI</small>
-            </div>
-            <div className="milestone milestone-three">
-              <span className="milestone-icon">✳</span>
-              <span className="milestone-year">03 / SHIP</span>
-              <strong>Real products</strong>
-              <small>Fintech · dashboards · APIs</small>
-            </div>
-            <div className="milestone milestone-four">
-              <span className="milestone-icon">↗</span>
-              <span className="milestone-year">04 / NEXT</span>
-              <strong>What's next?</strong>
-              <small>More meaningful challenges</small>
-            </div>
-            <motion.div className="journey-progress" style={{ scaleX: trackScale }} />
-            <motion.div className="character-position" style={{ x: characterX }}>
-              <PixelCharacter />
-            </motion.div>
-          </div>
-          <div className="game-hud">
-            <span><i /> SCROLL TO MOVE</span>
-            <span>↑ ↓ EXPLORE THE MAP</span>
-          </div>
+        <div className="solar-system" aria-label="A scroll-driven journey through four planets">
+          <div className="space-dust dust-a" /><div className="space-dust dust-b" /><div className="space-dust dust-c" />
+          <span className="system-coordinate">MILKY WAY / SECTOR 2026</span>
+          <div className="planet-orbit orbit-mercury"><span className="planet planet-mercury" /></div>
+          <div className="planet-orbit orbit-jupiter"><span className="planet planet-jupiter"><i /></span></div>
+          <div className="planet-orbit orbit-neptune"><span className="planet planet-neptune" /></div>
+          <div className="planet-orbit orbit-saturn"><span className="planet planet-saturn"><i /></span></div>
+          <div className="sun-core"><span>CORE</span><b>FK</b></div>
+          <div className="planet-caption caption-one"><small>01 / MERCURY</small><strong>Engineering roots</strong><span>Systems thinking</span></div>
+          <div className="planet-caption caption-two"><small>02 / JUPITER</small><strong>Frontend craft</strong><span>React · TypeScript · UI</span></div>
+          <div className="planet-caption caption-three"><small>03 / NEPTUNE</small><strong>Product orbit</strong><span>Fintech · dashboards</span></div>
+          <div className="planet-caption caption-four"><small>04 / SATURN</small><strong>Next destination</strong><span>Build what matters</span></div>
+          <motion.div className="pilot-position" style={{ x: pilotX, y: pilotY }}>
+            <SpacePilot />
+          </motion.div>
+          <motion.div className="solar-progress" style={{ scaleX: trackScale }} />
+          <div className="solar-hud"><span><i /> SCROLL TO NAVIGATE</span><span>GRAVITY: CURIOSITY</span></div>
         </div>
-        <div className="journey-footnote">
-          <span>SCROLL-BASED STORYTELLING</span>
-          <span>NO CONTROLLERS NEEDED <ArrowDown size={13} /></span>
-        </div>
+        <div className="journey-footnote"><span>PERSONAL LOG · 4 PLANETARY STOPS</span><span>KEEP EXPLORING <ArrowDown size={13} /></span></div>
       </div>
     </section>
   );
@@ -311,6 +275,7 @@ export function PortfolioExperience() {
 
   return (
     <main className="portfolio-shell">
+      <SpacecraftTrail />
       <header className="site-header">
         <a href="#home" className="brand-mark" aria-label="Fateme Kharazmi home">
           <span className="brand-symbol">f<span>.</span></span>
@@ -515,18 +480,19 @@ export function PortfolioExperience() {
       <section id="skills" className="skills-section section-pad">
         <div className="section-index">03 <span>— THE TOOLKIT</span></div>
         <div className="skills-heading">
-          <SectionEyebrow>MY EVERYDAY BUILDING BLOCKS</SectionEyebrow>
-          <h2>Tools are only<br /><span className="text-gradient">part of the story.</span></h2>
+          <SectionEyebrow>THE CONSTELLATION OF MY TOOLKIT</SectionEyebrow>
+          <h2>Every skill has<br /><span className="text-gradient">its own orbit.</span></h2>
           <p>I choose technology to solve the problem — not the other way around.</p>
         </div>
-        <div className="skill-grid">
+        <div className="skill-grid skill-constellation">
           {skillGroups.map((group, index) => (
-            <motion.article key={group.title} className={"skill-card skill-" + group.color} initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.2 }} transition={{ duration: 0.5, delay: index * 0.12 }}>
+            <motion.article key={group.title} className={"skill-card skill-" + group.color} initial={{ opacity: 0, y: 70, rotateX: 18, scale: 0.92 }} whileInView={{ opacity: 1, y: 0, rotateX: 0, scale: 1 }} viewport={{ once: true, amount: 0.28 }} transition={{ duration: 0.85, delay: index * 0.16, ease: [0.2, 0.75, 0.2, 1] }}>
               <span className="skill-label">{group.label}</span>
-              <div className="skill-icon">{index === 0 ? <Code2 /> : index === 1 ? <Braces /> : <Sparkles />}</div>
+              <div className="skill-planet-wrap"><div className="skill-planet"><span>{index === 0 ? "01" : index === 1 ? "02" : "03"}</span></div><i className="skill-orbit" /><i className="skill-moon" /></div>
+              <span className="skill-planet-name">{index === 0 ? "MERCURY" : index === 1 ? "JUPITER" : "NEPTUNE"}</span>
               <h3>{group.title}</h3>
-              <div className="skill-tags">{group.items.map((item) => <span key={item}>{item}</span>)}</div>
-              <span className="skill-card-index">0{index + 1}</span>
+              <div className="skill-tags">{group.items.map((item, itemIndex) => <motion.span key={item} initial={{ opacity: 0, y: 14, filter: "blur(5px)" }} whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }} viewport={{ once: true }} transition={{ duration: 0.35, delay: index * 0.16 + itemIndex * 0.055 }}>{item}</motion.span>)}</div>
+              <span className="skill-card-index">ORBIT 0{index + 1}</span>
             </motion.article>
           ))}
         </div>
