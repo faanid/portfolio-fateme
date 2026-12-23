@@ -163,38 +163,76 @@ const skillGroups = [
     label: "01 / INTERFACE",
     title: "Frontend",
     color: "lime",
-    items: ["React", "Next.js", "TypeScript", "JavaScript", "HTML", "CSS", "Tailwind CSS", "Material UI", "shadcn/ui"],
+    items: ["React", "Next.js", "TypeScript", "JavaScript", "HTML", "CSS", "Tailwind CSS", "Material UI", "shadcn/ui", "Responsive Design", "Figma"],
   },
   {
     label: "02 / DATA FLOW",
     title: "State & APIs",
     color: "violet",
-    items: ["Redux Toolkit", "Zustand", "TanStack Query", "REST APIs", "Axios", "React Hook Form", "Zod"],
+    items: ["Redux Toolkit", "Zustand", "TanStack Query", "REST APIs", "Axios", "React Hook Form", "Zod", "Web Scraping", "WebSockets"],
   },
   {
     label: "03 / BEYOND UI",
     title: "Engineering",
     color: "orange",
-    items: ["Node.js", "Express", "MongoDB", "Python", "C++", "Arduino", "Git", "GitHub", "Storybook", "Jest", "Vite", "Figma"],
+    items: ["Node.js", "Express", "MongoDB", "Python", "MATLAB", "C/C++", "Arduino", "Proteus", "STM32", "Git", "GitHub", "Storybook", "Jest", "Vite", "Claude Code", "Trae IDE"],
   },
 ];
 
 const experience = [
   {
-    period: "JUL 2025 — NOW",
-    company: "Zarsaham",
-    role: "Frontend Developer",
-    detail:
-      "Building fintech product experiences across market data, wallet, payments, and account flows with Next.js and TypeScript.",
-    tags: ["Next.js", "TypeScript", "Redux Toolkit"],
+    period: "SEP 2026 — PRESENT",
+    company: "Iran Technical & Vocational Training Organization",
+    role: "Software Developer — Web Development",
+    roleDE: "Softwareentwicklerin — Webentwicklung",
+    detail: "Frontend development for the Professional Association's website and contribution to the development of Apadana Technical & Vocational Training Institute's website.",
+    detailDE: "Frontend-Entwicklung für die Website des Berufsverbands sowie Mitarbeit an der Website des technischen und beruflichen Ausbildungsinstituts Apadana.",
+    tags: ["Web Development", "Frontend", "Apadana"],
   },
   {
-    period: "MAR 2024 — JUL 2025",
+    period: "OCT 2026 — NOV 2026",
+    company: "Iran Technical & Vocational Training Organization",
+    role: "Artificial Intelligence Instructor",
+    roleDE: "Dozentin für Künstliche Intelligenz",
+    detail: "Taught practical AI concepts and applications, introducing AI tools for productivity and content creation.",
+    detailDE: "Vermittlung praktischer KI-Konzepte und Anwendungen sowie Einführung in KI-Tools für Produktivität und Content-Erstellung.",
+    tags: ["Artificial Intelligence", "AI Tools", "Content Creation"],
+  },
+  {
+    period: "SEP 2026 — NOV 2026",
+    company: "Zarsaham",
+    role: "Software Developer | AI-Assisted Development",
+    roleDE: "Softwareentwicklerin | KI-gestützte Entwicklung",
+    detail: "Used Claude Code and Trae IDE to analyze the codebase, restructure components, debug issues, and optimize the company's dashboard while maintaining control over implementation decisions and code quality.",
+    detailDE: "Nutzung von Claude Code und Trae IDE zur Codeanalyse, Komponenten-Neustrukturierung, Fehlerbehebung und Optimierung des Dashboards — mit eigener Kontrolle über Implementierungsentscheidungen und Codequalität.",
+    tags: ["Claude Code", "Trae IDE", "AI-assisted Development"],
+  },
+  {
+    period: "JUL 2025 — OCT 2026",
+    company: "Zarsaham",
+    role: "Frontend Developer",
+    roleDE: "Frontend-Entwicklerin",
+    detail: "Built a gold-trading platform serving approximately 500 customers in a three-person team. Delivered a six-page public website and a nine-page dashboard with React, Next.js, TypeScript, and Tailwind CSS; integrated REST APIs, built a bidirectional gold calculator and price charts, and developed web-scraping workflows.",
+    detailDE: "Entwicklung einer Goldhandelsplattform für rund 500 Kunden in einem dreiköpfigen Team. Umsetzung einer sechseitigen Website und eines neunteiligen Dashboards mit React, Next.js, TypeScript und Tailwind CSS; REST-API-Integration, Goldrechner, Preischarts und Web-Scraping.",
+    tags: ["React", "Next.js", "TypeScript", "Tailwind CSS", "REST APIs"],
+  },
+  {
+    period: "APR 2025 — JUN 2025",
+    company: "Zarsaham",
+    role: "User Interface Designer",
+    roleDE: "User-Interface-Designerin",
+    detail: "Designed the company's new landing page and redesigned key dashboard and accounting interfaces. Created user flows, wireframes, high-fidelity Figma designs, and a reusable design system.",
+    detailDE: "Gestaltung der neuen Landingpage und Überarbeitung zentraler Dashboard- und Buchhaltungsoberflächen. Erstellung von User Flows, Wireframes, detaillierten Figma-Designs und einem wiederverwendbaren Designsystem.",
+    tags: ["Figma", "UI Design", "Design Systems", "Wireframing"],
+  },
+  {
+    period: "MAR 2023 — APR 2025",
     company: "Nextera",
     role: "Frontend Developer",
-    detail:
-      "Developed reusable UI and responsive dashboards for a smart CCTV platform, including real-time WebSocket integration and Storybook documentation.",
-    tags: ["React", "Material UI", "WebSocket", "Storybook"],
+    roleDE: "Frontend-Entwicklerin",
+    detail: "Contributed to software and web projects, implemented tasks with HTML, CSS, and JavaScript, and gained practical experience with development workflows, Git, teamwork, and debugging.",
+    detailDE: "Mitarbeit an Software- und Webprojekten mit HTML, CSS und JavaScript sowie praktische Erfahrung mit Entwicklungsprozessen, Git, Teamarbeit und Fehleranalyse.",
+    tags: ["HTML", "CSS", "JavaScript", "Git"],
   },
 ];
 
@@ -567,11 +605,11 @@ export function PortfolioExperience() {
           </div>
           <div className="experience-list">
             {experience.map((item, index) => (
-              <motion.article key={item.company} className="experience-item" initial={{ opacity: 0, x: 18 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: index * 0.12 }}>
+              <motion.article key={item.company + "-" + item.role} className="experience-item" initial={{ opacity: 0, x: 18 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: index * 0.12 }}>
                 <span className="experience-period">{item.period}</span>
                 <div className="experience-main">
-                  <div className="experience-title"><h3>{item.company}</h3><span>{isGerman ? "Frontend-Entwicklerin" : item.role}</span></div>
-                  <p>{isGerman ? (index === 0 ? "Entwicklung von Fintech-Produkten mit Marktdaten, Wallet-, Zahlungs- und Kontofunktionen mit Next.js und TypeScript." : "Entwicklung wiederverwendbarer UI-Komponenten und responsiver Dashboards für eine Smart-CCTV-Plattform, einschließlich WebSocket-Integration und Storybook-Dokumentation.") : item.detail}</p>
+                  <div className="experience-title"><h3>{item.company}</h3><span>{isGerman ? item.roleDE : item.role}</span></div>
+                  <p>{isGerman ? item.detailDE : item.detail}</p>
                   <div className="experience-tags">{item.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
                 </div>
               </motion.article>
@@ -594,6 +632,35 @@ export function PortfolioExperience() {
         </div>
         <div className="contact-stamp">LET'S<br />BUILD<br />SOMETHING<br /><b>REAL.</b></div>
       </section>
+
+      <footer className="site-footer">
+        <div className="footer-topline">
+          <span>{isGerman ? "ENDE DER ÜBERTRAGUNG" : "END OF TRANSMISSION"}</span>
+          <span><i /> {isGerman ? "WEITER AUF KURS" : "STILL EXPLORING"}</span>
+        </div>
+        <div className="footer-main">
+          <div className="footer-copy">
+            <a href="#home" className="footer-brand">FATEME KHARAZMI<span>✳</span></a>
+            <p>{isGerman ? "Mit Neugier entwickelt. Mit Absicht gestaltet." : "Built with curiosity. Designed with intention."}</p>
+          </div>
+          <div className="footer-links">
+            <a href="https://github.com/faanid" target="_blank" rel="noreferrer">GITHUB <ArrowUpRight size={13} /></a>
+            <a href="https://www.linkedin.com/in/fateme-kharazmi/" target="_blank" rel="noreferrer">LINKEDIN <ArrowUpRight size={13} /></a>
+            <a href="mailto:fatemekharazmie@gmail.com">EMAIL <ArrowUpRight size={13} /></a>
+          </div>
+          <div className="footer-flight" aria-hidden="true">
+            <span className="footer-orbit footer-orbit-one" />
+            <span className="footer-orbit footer-orbit-two" />
+            <span className="footer-planet" />
+            <span className="footer-astronaut"><SpacePilot /></span>
+            <span className="footer-flight-label">EXPLORER_01 · FK</span>
+          </div>
+        </div>
+        <div className="footer-bottom">
+          <span>© 2026 Fateme Kharazmi. All rights reserved.</span>
+          <a href="#home">{isGerman ? "ZURÜCK NACH OBEN" : "BACK TO TOP"} ↑</a>
+        </div>
+      </footer>
 
     </main>
   );
