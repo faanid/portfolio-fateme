@@ -5,8 +5,6 @@ import { GeistMono } from "geist/font/mono";
 import { Analytics } from "@vercel/analytics/next";
 import { ThemeProvider } from "@/components/layout/theme-provider";
 import { I18nProvider } from "@/lib/i18n/context";
-import { Navigation } from "@/components/layout/navigation";
-import { Footer } from "@/components/layout/footer";
 import { Suspense } from "react";
 import "./globals.css";
 
@@ -54,10 +52,8 @@ export default function RootLayout({
         >
           <I18nProvider>
             <Suspense fallback={null}>
-              <div className="relative flex min-h-screen flex-col">
-                <Navigation />
-                <main className="flex-1">{children}</main>
-                <Footer />
+              <div className="relative min-h-screen">
+                {children}
               </div>
             </Suspense>
           </I18nProvider>
