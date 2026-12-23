@@ -479,6 +479,9 @@ export function PortfolioExperience() {
               {selectedProject.art === "battery" && <><div className="battery-shape"><i /><i /><i /><i /></div><div className="battery-wave">SOH / SOC</div><div className="battery-caption">ENERGY<br />INTELLIGENCE</div></>}
               {selectedProject.art === "code" && <><div className="code-symbol">{"{ }"}</div><div className="code-lines"><i /><i /><i /><i /></div><div className="code-caption">THINK<br />IN PATTERNS.</div></>}
               {selectedProject.art === "award" && <><div className="award-medal">10<span>TH</span></div><div className="award-caption">RANKED<br />ON QUERA</div><div className="award-spark">✳</div></>}
+              {selectedProject.art === "race" && <><div className="race-track"><i /><i /><i /></div><div className="race-code">{"</>"}</div><div className="race-caption">REAL-TIME<br />COLLABORATION</div></>}
+              {selectedProject.art === "security" && <><div className="security-shield">⌑</div><div className="security-orbit" /><div className="security-caption">THINK<br />SECURELY.</div></>}
+              {selectedProject.art === "robot" && <><div className="robot-head"><i /><b /></div><div className="robot-base" /><div className="robot-beam" /><div className="robot-caption">SENSE · THINK · MOVE</div></>}
             </div>
             <span className="art-bottom-label">FATEME KHARAZMI / DIGITAL WORKS</span>
           </motion.div>
