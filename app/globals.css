@@ -416,9 +416,9 @@ body { background: var(--space-void); }
 @keyframes star-drift { to { transform: translate3d(80px, 45px, 0); } }
 
 .portfolio-shell > :not(.space-background) {
-  position: relative;
   z-index: 1;
 }
+.ticker, .contact-section { position: relative; z-index: 1; }
 .site-header {
   background: rgba(5, 9, 24, .78);
   border-bottom-color: rgba(143, 177, 255, .16);
@@ -766,7 +766,6 @@ body { background: var(--space-void); }
   box-shadow: 0 0 16px 4px rgba(167,139,250,.55);
 }
 @keyframes planet-spin { to { rotate: 360deg; } }
-.site-header { overflow: hidden; }
 @media (max-width: 720px) {
   .site-header { padding-inline: 18px; }
   .brand-name { font-size: 10px; }
