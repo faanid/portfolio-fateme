@@ -236,6 +236,13 @@ const experience = [
   },
 ];
 
+const experienceGroups = experience.reduce<Array<{ company: string; items: typeof experience }>>((groups, item) => {
+  const existing = groups.find((group) => group.company === item.company);
+  if (existing) existing.items.push(item);
+  else groups.push({ company: item.company, items: [item] });
+  return groups;
+}, []);
+
 const socials = [
   { label: "GitHub", href: "https://github.com/faanid", Icon: Github },
   { label: "LinkedIn", href: "https://www.linkedin.com/in/fateme-kharazmi/", Icon: Linkedin },
@@ -366,16 +373,22 @@ export function PortfolioExperience() {
       <SpacecraftTrail />
       <header className="site-header">
         <a href="#home" className="brand-mark" aria-label="Fateme Kharazmi home">
-          <span className="brand-name">FATEME KHARAZMI<small>{isGerman ? "ENTWICKLERIN / CREATIVE THINKER" : "DEVELOPER / CREATIVE THINKER"}</small></span>
+          <span className="brand-name">
+            FATEME KHARAZMI
+            <small className="brand-role">{isGerman ? "SOFTWAREENTWICKLERIN" : "SOFTWARE ENGINEER"}</small>
+          </span>
         </a>
-        <nav className={menuOpen ? "main-nav nav-open" : "main-nav"} aria-label="Main navigation">
-          <a href="#about" onClick={() => setMenuOpen(false)}>{isGerman ? "Über mich" : "About"}</a>
-          <a href="#work" onClick={() => setMenuOpen(false)}>{isGerman ? "Projekte" : "Selected work"}</a>
-          <a href="#skills" onClick={() => setMenuOpen(false)}>{isGerman ? "Skills" : "Stack"}</a>
-          <a href="#experience" onClick={() => setMenuOpen(false)}>{isGerman ? "Erfahrung" : "Experience"}</a>
-          <a href="#education" onClick={() => setMenuOpen(false)}>{isGerman ? "Ausbildung" : "Education"}</a>
-          <a href="#contact" className="nav-contact" onClick={() => setMenuOpen(false)}>{isGerman ? "Kontakt" : "Let's talk"} <ArrowUpRight size={14} /></a>
-        </nav>
+        <div className="nav-dock">
+          <span className="nav-orbit-mark" aria-hidden="true" />
+          <nav className={menuOpen ? "main-nav nav-open" : "main-nav"} aria-label="Main navigation">
+            <a href="#about" onClick={() => setMenuOpen(false)}>{isGerman ? "Über mich" : "About"}</a>
+            <a href="#work" onClick={() => setMenuOpen(false)}>{isGerman ? "Projekte" : "Selected work"}</a>
+            <a href="#skills" onClick={() => setMenuOpen(false)}>{isGerman ? "Skills" : "Stack"}</a>
+            <a href="#experience" onClick={() => setMenuOpen(false)}>{isGerman ? "Erfahrung" : "Experience"}</a>
+            <a href="#education" onClick={() => setMenuOpen(false)}>{isGerman ? "Ausbildung" : "Education"}</a>
+            <a href="#contact" className="nav-contact" onClick={() => setMenuOpen(false)}>{isGerman ? "Kontakt" : "Let's talk"} <ArrowUpRight size={14} /></a>
+          </nav>
+        </div>
         <button className="language-toggle" onClick={() => setLanguage((current) => current === "EN" ? "DE" : "EN")} aria-label={isGerman ? "Switch to English" : "Auf Deutsch wechseln"}>{language === "EN" ? "DE" : "EN"}</button>
         <button className="menu-toggle" onClick={() => setMenuOpen((open) => !open)} aria-label={menuOpen ? "Close menu" : "Open menu"}>
           {menuOpen ? <X size={20} /> : <Menu size={20} />}
@@ -616,16 +629,44 @@ export function PortfolioExperience() {
             <p>{isGerman ? "Echte Produkte, echte Anforderungen und Teamarbeit, die Ergebnisse besser macht." : "Real products, real constraints, and the kind of teamwork that makes the work better."}</p>
           </div>
           <div className="experience-list">
-            {experience.map((item, index) => (
-              <motion.article key={item.company + "-" + item.role} className="experience-item" initial={{ opacity: 0, x: 18 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: index * 0.12 }}>
-                <span className="experience-period">{item.period}</span>
-                <div className="experience-main">
-                  <div className="experience-title"><h3>{item.company}</h3><span>{isGerman ? item.roleDE : item.role}</span></div>
-                  <p>{isGerman ? item.detailDE : item.detail}</p>
-                  <div className="experience-tags">{item.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
-                </div>
-              </motion.article>
-            ))}
+            {experienceGroups.map((group, groupIndex) => {
+              const monthOrder: Record<string, number> = { JAN: 0, FEB: 1, MAR: 2, APR: 3, MAY: 4, JUN: 5, JUL: 6, AUG: 7, SEP: 8, OCT: 9, NOV: 10, DEC: 11 };
+              const periodStartValue = (period: string) => {
+                const [month, year] = period.split(" ");
+                return Number(year) * 12 + (monthOrder[month] ?? 0);
+              };
+              const starts = group.items.map((item) => item.period.split(" — ")[0]);
+              const ends = group.items.map((item) => item.period.split(" — ")[1]);
+              const earliest = starts.reduce((a, b) => periodStartValue(a) <= periodStartValue(b) ? a : b);
+              const latest = ends.includes("PRESENT") ? "PRESENT" : ends.reduce((a, b) => periodStartValue(a) >= periodStartValue(b) ? a : b);
+              const companyPeriod = earliest + " — " + latest;
+              return (
+                <motion.article key={group.company} className="experience-company" initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: groupIndex * 0.12 }}>
+                  <div className="experience-company-head">
+                    <div className="experience-company-identity">
+                      <span className="experience-company-mark" aria-hidden="true">{group.company.slice(0, 1)}</span>
+                      <div><h3>{group.company}</h3><span>{isGerman ? (group.items.length > 1 ? "Mehrere Positionen" : "Position") : group.items.length > 1 ? group.items.length + " roles" : "Position"}</span></div>
+                    </div>
+                    <span className="experience-company-period">{companyPeriod}</span>
+                  </div>
+                  <div className="experience-roles">
+                    {group.items.map((item) => (
+                      <div className="experience-role" key={item.role}>
+                        <span className="experience-role-node" aria-hidden="true" />
+                        <div className="experience-role-content">
+                          <div className="experience-role-heading">
+                            <h4>{isGerman ? item.roleDE : item.role}</h4>
+                            <span>{item.period}</span>
+                          </div>
+                          <p>{isGerman ? item.detailDE : item.detail}</p>
+                          <div className="experience-tags">{item.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </motion.article>
+              );
+            })}
           </div>
         </div>
       </section>
