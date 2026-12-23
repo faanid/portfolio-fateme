@@ -630,8 +630,15 @@ export function PortfolioExperience() {
           </div>
           <div className="experience-list">
             {experienceGroups.map((group, groupIndex) => {
-              const earliest = group.items[group.items.length - 1].period.split(" — ")[0];
-              const latest = group.items[0].period.split(" — ")[1];
+              const monthOrder: Record<string, number> = { JAN: 0, FEB: 1, MAR: 2, APR: 3, MAY: 4, JUN: 5, JUL: 6, AUG: 7, SEP: 8, OCT: 9, NOV: 10, DEC: 11 };
+              const periodStartValue = (period: string) => {
+                const [month, year] = period.split(" ");
+                return Number(year) * 12 + (monthOrder[month] ?? 0);
+              };
+              const starts = group.items.map((item) => item.period.split(" — ")[0]);
+              const ends = group.items.map((item) => item.period.split(" — ")[1]);
+              const earliest = starts.reduce((a, b) => periodStartValue(a) <= periodStartValue(b) ? a : b);
+              const latest = ends.includes("PRESENT") ? "PRESENT" : ends.reduce((a, b) => periodStartValue(a) >= periodStartValue(b) ? a : b);
               const companyPeriod = earliest + " — " + latest;
               return (
                 <motion.article key={group.company} className="experience-company" initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: groupIndex * 0.12 }}>
