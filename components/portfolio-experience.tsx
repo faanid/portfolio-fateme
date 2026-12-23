@@ -373,6 +373,7 @@ export function PortfolioExperience() {
           <a href="#work" onClick={() => setMenuOpen(false)}>{isGerman ? "Projekte" : "Selected work"}</a>
           <a href="#skills" onClick={() => setMenuOpen(false)}>{isGerman ? "Skills" : "Stack"}</a>
           <a href="#experience" onClick={() => setMenuOpen(false)}>{isGerman ? "Erfahrung" : "Experience"}</a>
+          <a href="#education" onClick={() => setMenuOpen(false)}>{isGerman ? "Ausbildung" : "Education"}</a>
           <a href="#contact" className="nav-contact" onClick={() => setMenuOpen(false)}>{isGerman ? "Kontakt" : "Let's talk"} <ArrowUpRight size={14} /></a>
         </nav>
         <button className="language-toggle" onClick={() => setLanguage((current) => current === "EN" ? "DE" : "EN")} aria-label={isGerman ? "Switch to English" : "Auf Deutsch wechseln"}>{language === "EN" ? "DE" : "EN"}</button>
@@ -626,6 +627,26 @@ export function PortfolioExperience() {
               </motion.article>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section id="education" className="education-section section-pad">
+        <div className="section-index">05 <span>— {isGerman ? "AUSBILDUNG" : "EDUCATION"}</span></div>
+        <div className="education-heading">
+          <SectionEyebrow>{isGerman ? "DIE GRUNDLAGEN MEINER ARBEIT" : "THE FOUNDATION BEHIND MY WORK"}</SectionEyebrow>
+          <h2>{isGerman ? <>Technik verstehen.<br /><span className="text-gradient">Neues entwickeln.</span></> : <>Grounded in engineering.<br /><span className="text-gradient">Always learning.</span></>}</h2>
+        </div>
+        <div className="education-list">
+          <article className="education-item">
+            <span className="education-period">SEP 2025 — FEB 2027</span>
+            <div><h3>Shahid Beheshti University</h3><p>{isGerman ? "Master — Mikro-/Nanoelektronische Bauelemente" : "Master's Degree — Micro/Nanoelectronic Devices"}</p></div>
+            <span className="education-level">M.SC.</span>
+          </article>
+          <article className="education-item">
+            <span className="education-period">OCT 2020 — JAN 2025</span>
+            <div><h3>Azad University (IAU)</h3><p>{isGerman ? "Bachelor — Elektrotechnik und Elektronik" : "Bachelor of Engineering — Electrical and Electronics Engineering"}</p></div>
+            <span className="education-level">B.SC.</span>
+          </article>
         </div>
       </section>
 
